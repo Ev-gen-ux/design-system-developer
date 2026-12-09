@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"variables\":{\"background/enabled\":{\"id\":\"VariableID:3648:27\",\"name\":\"combobox/background/enabled\"},\"background/disabled\":{\"id\":\"VariableID:3648:28\",\"name\":\"combobox/background/disabled\"},\"border/enabled\":{\"id\":\"VariableID:3648:29\",\"name\":\"combobox/border/enabled\"},\"border/hover\":{\"id\":\"VariableID:3648:30\",\"name\":\"combobox/border/hover\"},\"border/focus\":{\"id\":\"VariableID:3648:31\",\"name\":\"combobox/border/focus\"},\"border/error\":{\"id\":\"VariableID:3648:32\",\"name\":\"combobox/border/error\"},\"border/disabled\":{\"id\":\"VariableID:3648:33\",\"name\":\"combobox/border/disabled\"},\"textPlaceholder/enabled\":{\"id\":\"VariableID:3648:34\",\"name\":\"combobox/textPlaceholder/enabled\"},\"textPlaceholder/disabled\":{\"id\":\"VariableID:3648:35\",\"name\":\"combobox/textPlaceholder/disabled\"},\"textValue/enabled\":{\"id\":\"VariableID:3648:36\",\"name\":\"combobox/textValue/enabled\"},\"icon/enabled\":{\"id\":\"VariableID:3648:37\",\"name\":\"combobox/icon/enabled\"},\"icon/disabled\":{\"id\":\"VariableID:3648:38\",\"name\":\"combobox/icon/disabled\"}},\"pageId\":\"3646:1186\"}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

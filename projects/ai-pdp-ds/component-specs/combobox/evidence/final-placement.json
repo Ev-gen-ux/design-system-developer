@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"mutatedIds\":[\"3649:6\"],\"roots\":[{\"id\":\"3649:6\",\"name\":\"_comboboxEmpty\",\"x\":1600,\"y\":1328,\"width\":320,\"height\":28},{\"id\":\"3649:8\",\"name\":\"combobox\",\"x\":1600,\"y\":0,\"width\":752,\"height\":1280},{\"id\":\"3649:174\",\"name\":\"Combobox / Overview\",\"x\":0,\"y\":0,\"width\":1448,\"height\":988}]}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

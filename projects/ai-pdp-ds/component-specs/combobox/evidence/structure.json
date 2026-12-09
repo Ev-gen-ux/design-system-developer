@@ -1,0 +1,21 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "TypeError: node.findAllWithCriteria: no such property 'findAllWithCriteria' on TEXT node\n    at get (<input>:63:28)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1938)\n    at map (native)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1888)\n    at map (native)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1812)\n"
+    },
+    {
+      "type": "text",
+      "text": "Figma Debug UUID: 5dda8ce6-60de-4c2b-b2c2-754376c0020e"
+    }
+  ],
+  "structuredContent": {
+    "error": {
+      "message": "TypeError: node.findAllWithCriteria: no such property 'findAllWithCriteria' on TEXT node\n    at get (<input>:63:28)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1938)\n    at map (native)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1888)\n    at map (native)\n    at <anonymous> (PLUGIN_3_SOURCE:1:1812)\n",
+      "debugUuid": "5dda8ce6-60de-4c2b-b2c2-754376c0020e"
+    },
+    "safeToRetryWithoutCanvasRead": true,
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

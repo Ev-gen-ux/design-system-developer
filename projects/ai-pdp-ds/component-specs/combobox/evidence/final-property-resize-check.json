@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"checks\":{\"open\":{\"id\":\"3650:378\",\"width\":400,\"height\":56,\"bodyWidth\":400,\"visibleChildren\":[\"Input\"],\"field\":\"Моск\",\"props\":{\"Clearable#3649:37\":{\"type\":\"BOOLEAN\",\"value\":true},\"Query#3649:46\":{\"type\":\"TEXT\",\"value\":\"Моск\"},\"Value#3649:28\":{\"type\":\"TEXT\",\"value\":\"Москва\"},\"Placeholder#3649:1\":{\"type\":\"TEXT\",\"value\":\"Найдите и выберите\"},\"Show message#3649:19\":{\"type\":\"BOOLEAN\",\"value\":false},\"Show label#3649:10\":{\"type\":\"BOOLEAN\",\"value\":false},\":state\":{\"value\":\"open\",\"type\":\"VARIANT\",\"boundVariables\":{}}},\"visibleIcons\":[\"Caret\",\"Results\"],\"popup\":{\"width\":400,\"y\":64}},\"value\":{\"id\":\"3650:388\",\"width\":400,\"height\":56,\"bodyWidth\":400,\"visibleChildren\":[\"Input\"],\"field\":\"Санкт-Петербург\",\"props\":{\"Query#3649:46\":{\"type\":\"TEXT\",\"value\":\"Мос\"},\"Placeholder#3649:1\":{\"type\":\"TEXT\",\"value\":\"Найдите и выберите\"},\"Clearable#3649:37\":{\"type\":\"BOOLEAN\",\"value\":false},\"Value#3649:28\":{\"type\":\"TEXT\",\"value\":\"Санкт-Петербург\"},\"Show message#3649:19\":{\"type\":\"BOOLEAN\",\"value\":false},\"Show label#3649:10\":{\"type\":\"BOOLEAN\",\"value\":false},\":state\":{\"value\":\"value\",\"type\":\"VARIANT\",\"boundVariables\":{}}},\"visibleIcons\":[\"Caret\"],\"popup\":null}},\"pass\":true,\"createdAndRemovedIds\":[\"3650:378\",\"3650:388\"],\"preexistingRoots\":[{\"id\":\"3649:6\",\"name\":\"_comboboxEmpty\"},{\"id\":\"3649:8\",\"name\":\"combobox\"},{\"id\":\"3649:174\",\"name\":\"Combobox / Overview\"}],\"remainingRoots\":[{\"id\":\"3649:6\",\"name\":\"_comboboxEmpty\"},{\"id\":\"3649:8\",\"name\":\"combobox\"},{\"id\":\"3649:174\",\"name\":\"Combobox / Overview\"}],\"defaultExposed\":[{\"id\":\"I3649:187;3649:10\",\"name\":\"inputLabel\"},{\"id\":\"I3649:187;3649:17\",\"name\":\"inlineMessage\"}],\"defaultNested\":[{\"id\":\"I3649:187;3649:10\",\"name\":\"inputLabel\",\"exposed\":true},{\"id\":\"I3649:187;3649:17\",\"name\":\"inlineMessage\",\"exposed\":true}]}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
