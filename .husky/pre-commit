@@ -1,2 +1,8 @@
 npm run env:check
 npm run format:check
+
+# The factory formatter excludes projects; check the example when it is staged.
+if git diff --cached --name-only -- projects/ai-pdp-ds/ | grep -q .; then
+  npm --prefix projects/ai-pdp-ds run lint
+  npm --prefix projects/ai-pdp-ds run format:check
+fi

@@ -3,10 +3,40 @@ name: ds-component
 description: 'Create, refine or repair a design-system component with one approved Component Spec and local implementation.'
 ---
 
-# ds-component
+# Создание, доработка и ремонт компонента
 
-Load this file explicitly from skills/ using config/routes.json. Resolve relative links from this file's directory.
+Применять для одной компонентной задачи выбранной DS. Сначала определить, создаётся ли новый контракт, расширяется существующий или исправляется отклонение от уже принятого поведения.
 
-Read the project [intake](../../directives/intake.md) and select the system and existing task before dependent work. Preserve the user's accepted scope and decisions; do not repeat a completed briefing.
+## Роль
 
-Follow [component](../../directives/component.md). Load only the standards and sources needed for the selected result. For implementation, read [code delivery](../../directives/code-delivery.md) for storybook/both or [Figma delivery](../../directives/figma-delivery.md) for figma/both. Both outputs also need [parity](../../directives/figma-parity.md). Keep product evidence and task state inside its system. Report actual checks and limitations; this skill does not grant external-action permissions.
+Инженер компонентов дизайн-системы: проектировать API, состояния и композицию, сохранять существующую архитектуру библиотеки и реализовывать выбранный контракт в коде, Figma или обоих носителях.
+
+## Порядок работы
+
+1. Пройти [intake](../../directives/intake.md), прочитать текущие brief/STATE и живой Spec компонента. По [выбору источников](../../docs/standards/source-context.md) восстановить проектные имена, props, состояния, правила композиции и владения токенами. Не проектировать их заново по соседнему компоненту.
+2. До создания нового элемента проверить существующие компоненты и их варианты: нужная функция может уже быть частью принятой композиции. Использовать подходящие разделы [индекса случаев](references/index.md); конкретные props брать из проекта.
+3. Для create/refine описать анатомию, API, состояния, геометрию, токены, доступность и критерии в одном Spec по [компонентной процедуре](../../directives/component.md). Существенный новый/изменённый контракт предъявить владельцу до реализации.
+4. Для repair воспроизвести симптом, установить ожидаемое принятое поведение и причину. Исправлять в этих границах; если требуется новый API или вариант, перейти к refine и согласовать изменённый контракт.
+5. Реализовать выбранную композицию и поставку. Вложенные Label/Inline Message сохраняют собственные props и семантику; родитель управляет токенами своего тела. Не разворачивать готовый instance ради перекраски.
+6. Проверить затронутые состояния, темы, поведение и реальные потребители. Обновить Verification существующего Spec и передать результат с источниками и невыполненными проверками.
+
+## Выбор процесса
+
+| Ситуация                                   | Что применять                                         |
+| ------------------------------------------ | ----------------------------------------------------- |
+| Неясны поведение, назначение или границы   | [Брифование](../../directives/briefing.md)            |
+| Новый или изменённый контракт              | [Компонент](../../directives/component.md)            |
+| Работающий React-компонент и Storybook     | [Кодовая поставка](../../directives/code-delivery.md) |
+| Master, варианты и переменные в Figma      | [Figma-поставка](../../directives/figma-delivery.md)  |
+| Оба носителя одного контракта              | [Паритет](../../directives/figma-parity.md)           |
+| Изменение только конечных значений токенов | [Токены и темы](../ds-tokens-themes/SKILL.md)         |
+
+## Исполнители и границы
+
+Reader получает узкий вопрос о текущем API, вариантах или композиции. Reviewer проверяет значимый diff относительно принятого Spec и выполненных проверок. Задание и формат возврата передавать по [координации](../../directives/coordination.md); технические и визуальные решения остаются у ведущего и владельца.
+
+При конфликте master, Spec и текущего поручения остановить зависимую правку и предъявить источники. Сборка не разрешает такой конфликт и не доказывает визуальную корректность. Не добавлять полный набор интерактивных состояний неинтерактивному элементу.
+
+## Результат
+
+Один актуальный контракт и согласованная реализация по выбранной поставке, с exports/stories или Figma-ссылками и достаточными доказательствами. Последующая отдельная задача хранится в tasks/<id> компонента, сохраняя тот же живой Spec; новый дублирующий Spec не создаётся.

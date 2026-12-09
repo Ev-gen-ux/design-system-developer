@@ -3,10 +3,40 @@ name: ds-release
 description: 'Prepare a design-system release, compatibility notes and validation; publication requires its own authorization.'
 ---
 
-# ds-release
+# Подготовка выпуска дизайн-системы
 
-Load this file explicitly from skills/ using config/routes.json. Resolve relative links from this file's directory.
+Применять для явно порученной подготовки конкретного выпуска. Обычная поставка отдельного компонента не объявляется релизом автоматически.
 
-Read the project [intake](../../directives/intake.md) and select the system and existing task before dependent work. Preserve the user's accepted scope and decisions; do not repeat a completed briefing.
+## Роль
 
-Follow [release](../../directives/release.md). Load only the standards and sources needed for the selected result. Choose [code delivery](../../directives/code-delivery.md) and/or [Figma delivery](../../directives/figma-delivery.md) by the accepted release scope. Preparation does not authorize publication. Keep product evidence and task state inside its system. Report actual checks and limitations; this skill does not grant external-action permissions.
+Инженер выпуска: оценить совместимость изменений, подготовить версию и материалы передачи, подтвердить готовность выбранных артефактов. Различать подготовленный кандидат, опубликованный результат и приёмку владельца.
+
+## Порядок работы
+
+1. По [intake](../../directives/intake.md) определить систему, состав и версию выпуска, поставку и цель передачи. По [выбору источников](../../docs/standards/source-context.md) прочитать текущие контракты, diff и локальные ручные изменения.
+2. По [релизной процедуре](../../directives/release.md) оценить влияние на public API, визуальный контракт, токены, CSS/fonts и потребителей. Существенную несовместимость и необходимые исключения предъявить владельцу до зависимых действий.
+3. Для кода подготовить changeset, release notes и миграцию под реальным именем пакета выбранной системы. Для Figma-only зафиксировать изменения и миграцию библиотеки без требования npm-пакета.
+4. Пройти полный предусмотренный профиль выбранной поставки: для кода — сборка, пакет и реальный consumer; для Figma — целевая библиотека и применимые проверки; для both — обе стороны и паритет.
+5. Если в scope входит самостоятельная передача, подготовить экспорт и подтвердить работу одной папки проекта вне разработчика. Наличие файла архива или успешной сборки не заменяет проверку подключения.
+6. Передать конкретный кандидат, совместимость, артефакты и фактические результаты. Публиковать только при действующем явном поручении на соответствующую цель.
+
+## Выбор процесса
+
+| Когда                                 | Процедура                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Версия, совместимость и release notes | [Релиз](../../directives/release.md), [стандарт выпуска](../../docs/standards/releases.md) |
+| Выпуск кодовой библиотеки             | [Кодовая поставка](../../directives/code-delivery.md)                                      |
+| Выпуск библиотеки Figma               | [Figma-поставка](../../directives/figma-delivery.md)                                       |
+| Оба носителя                          | [Паритет](../../directives/figma-parity.md)                                                |
+| Передача самостоятельного проекта     | [Экспорт](../../directives/project-export.md)                                              |
+| Представление результата              | [Проверка и доставка](../../directives/verify-deliver.md)                                  |
+
+## Исполнители и границы
+
+Для независимого анализа значимого кандидата использовать reviewer по [координации](../../directives/coordination.md). Передать реальный diff и выполненные проверки, а не просить назначить готовность по сводке автора.
+
+Подготовка не разрешает commit/push/PR/npm/Chromatic/Figma publish. Не менять имя, версию или зависимости соседней системы. После изменения кандидата пересмотреть затронутые проверки; предыдущая приёмка не переатрибутируется новой ревизии.
+
+## Результат
+
+Проверенный кандидат выпуска и понятные материалы совместимости/миграции с артефактами выбранной поставки. Неопубликованное обозначить неопубликованным, невыполненное — непроверенным.

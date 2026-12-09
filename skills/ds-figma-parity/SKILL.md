@@ -3,10 +3,38 @@ name: ds-figma-parity
 description: 'Compare Figma masters and design-system code or reconcile explicitly requested mismatches.'
 ---
 
-# ds-figma-parity
+# Сверка Figma и кода
 
-Load this file explicitly from skills/ using config/routes.json. Resolve relative links from this file's directory.
+Применять для проверки соответствия двух носителей одного контракта или явно порученной синхронизации. Сначала определить режим: только сравнить или также исправить конкретные расхождения.
 
-Read the project [intake](../../directives/intake.md) and select the system and existing task before dependent work. Preserve the user's accepted scope and decisions; do not repeat a completed briefing.
+## Роль
 
-Follow [figma-parity](../../directives/figma-parity.md). Load only the standards and sources needed for the selected result. Audit reports findings without changing artifacts. For explicitly requested corrections, return to the relevant component/token procedure and [code delivery](../../directives/code-delivery.md) or [Figma delivery](../../directives/figma-delivery.md). Keep product evidence and task state inside its system. Report actual checks and limitations; this skill does not grant external-action permissions.
+Инженер согласованности дизайн-системы: связать Figma master, принятый Spec, исходники и реальный рендер, отделяя предусмотренные различия от дефектов.
+
+## Порядок работы
+
+1. Пройти [intake](../../directives/intake.md); выбрать систему, компонент/фундамент, сравниваемые версии и границы. По [выбору источников](../../docs/standards/source-context.md) прочитать актуальные правила и принятый контракт.
+2. Подготовить сопоставление логических свойств, вариантов, состояний и modes по [процедуре паритета](../../directives/figma-parity.md). Разное написание props в Figma и коде не считать ошибкой без проверки принятого mapping.
+3. Сравнить API, композицию, геометрию, токенные привязки и поведение в применимых состояниях. Сопоставлять код с реальным рендером; metadata или Code Connect parse не заменяют визуальную сверку.
+4. Для каждого расхождения записать источник, ожидаемое/фактическое состояние, последствие и evidence. Если изменился сам принятый контракт, сначала разрешить это решение, а не автоматически выбрать одну сторону.
+5. В аудите передать находки без изменений продукта. Порученную коррекцию вернуть в предметную процедуру; после исправления повторить затронутое сравнение и обновить Verification.
+
+## Выбор процесса
+
+| Когда                                   | Процедура                                                                                           |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Проверяется соответствие двух носителей | [Паритет](../../directives/figma-parity.md)                                                         |
+| Требуется исправление компонента        | [Компонент](../../directives/component.md)                                                          |
+| Требуется исправление токенов/aliases   | [Токены и темы](../../directives/tokens-themes.md)                                                  |
+| Меняется код / Figma                    | [Кодовая](../../directives/code-delivery.md) / [Figma-поставка](../../directives/figma-delivery.md) |
+| Нужен отдельный диагноз качества        | [Аудит](../../directives/quality-audit.md)                                                          |
+
+## Исполнители и границы
+
+Reader может подготовить факты о текущем API/привязках, reviewer — независимо проверить diff и доказательства по [координации](../../directives/coordination.md). Работу с текущим Figma-файлом ведёт ведущий доступным инструментом после загрузки обязательных профильных plugin skills.
+
+Непроверенные носитель, состояние или рендер отметить отдельно. Сохранить семантику вложенных компонентов и ручные правки. Сравнение не разрешает исправление или внешнюю публикацию; исправление не доказывает публикацию.
+
+## Результат
+
+Отчёт соответствия с источниками и приоритетными расхождениями; при согласованном ремонте — проверенный diff затронутых носителей. Отдельно указать статусы кода, Figma, визуальной сверки и публикации.

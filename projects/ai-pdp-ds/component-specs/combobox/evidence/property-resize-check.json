@@ -1,0 +1,21 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Error: {\"open\":{\"id\":\"3650:291\",\"width\":400,\"height\":56,\"body\":400,\"visibleChildren\":[\"Input\"],\"exposed\":[],\"field\":\"Моск\",\"popup\":{\"width\":400,\"y\":64}},\"value\":{\"id\":\"3650:301\",\"width\":400,\"height\":56,\"body\":400,\"visibleChildren\":[\"Input\"],\"exposed\":[],\"field\":\"Санкт-Петербург\",\"popup\":null}}\n    at <anonymous> (PLUGIN_1_SOURCE:1:1250)\n"
+    },
+    {
+      "type": "text",
+      "text": "Figma Debug UUID: c5caa1e2-c7ac-4943-b639-d6d9376909d4"
+    }
+  ],
+  "structuredContent": {
+    "error": {
+      "message": "Error: {\"open\":{\"id\":\"3650:291\",\"width\":400,\"height\":56,\"body\":400,\"visibleChildren\":[\"Input\"],\"exposed\":[],\"field\":\"Моск\",\"popup\":{\"width\":400,\"y\":64}},\"value\":{\"id\":\"3650:301\",\"width\":400,\"height\":56,\"body\":400,\"visibleChildren\":[\"Input\"],\"exposed\":[],\"field\":\"Санкт-Петербург\",\"popup\":null}}\n    at <anonymous> (PLUGIN_1_SOURCE:1:1250)\n",
+      "debugUuid": "c5caa1e2-c7ac-4943-b639-d6d9376909d4"
+    },
+    "safeToRetryWithoutCanvasRead": true,
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "isError": true
+}

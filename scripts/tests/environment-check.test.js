@@ -18,6 +18,8 @@ import { checkEnvironment, routeTask, links, skillMetadata } from '../environmen
 import { createProject } from '../environment/projects.js';
 import { initJournal, updateJournal } from '../environment/journal.js';
 import { linked } from '../environment/links.js';
+import { readRole, roleContract } from '../environment/roles.js';
+import { knowledgeIndex } from '../environment/knowledge.js';
 const root = process.cwd();
 function fixture(t) {
   const folder = mkdtempSync(join(tmpdir(), 'ds-environment-'));
@@ -155,6 +157,67 @@ test('role declarations reject unsolicited runtime overrides', (t) => {
   const folder = fixture(t);
   edit(folder, 'agents/ds-reviewer.toml', (s) => s + '\nmodel = "override"\n');
   assert.equal(checkEnvironment(folder).passed, false);
+});
+test('role contracts expose the actual handoff schema through routing', () => {
+  const route = routeTask(root, { action: 'refine', object: 'component' });
+  assert.ok(route.standards.includes('docs/standards/source-context.md'));
+  assert.deepEqual(route.knowledgeIndexes, ['skills/ds-component/references/index.md']);
+  for (const recommendation of route.agentRecommendations) {
+    const contract = readRole(root, recommendation.path);
+    assert.deepEqual(recommendation.inputKeys, contract.input_keys);
+    assert.deepEqual(recommendation.outputKeys, contract.output_keys);
+    assert.deepEqual(recommendation.stopConditions, contract.stop_conditions);
+    assert.equal(recommendation.contractVersion, 1);
+  }
+});
+test('incomplete, duplicate and unsupported role contracts cannot pass silently', () => {
+  const original = readFileSync(join(root, 'agents/ds-reviewer.toml'), 'utf8');
+  for (const mutate of [
+    (s) => s.replace('contract_version = 1', 'contract_version = 2'),
+    (s) => s.replace(/^output_keys = .*\n/m, ''),
+    (s) => s.replace('"changed-paths", ', ''),
+    (s) => s.replace('"root", ', '"scope", '),
+    (s) => s + '\nmodel = "other"\n',
+  ])
+    assert.throws(() => roleContract(mutate(original)));
+});
+test('indexed knowledge exposes stable section pointers and statuses', () => {
+  const entries = knowledgeIndex(root, 'skills/ds-component/references/index.md');
+  assert.ok(entries.length > 0);
+  assert.ok(entries.every((e) => e.status === 'confirmed' || e.status === 'observation'));
+  assert.ok(entries.some((e) => e.id === 'reuse-before-create'));
+});
+for (const [label, mutate] of [
+  ['missing section', (s) => s.replace('## reuse-before-create', '## renamed')],
+  ['unindexed section', (s) => s + '\n## undocumented\n\nA finding.\n'],
+  ['non-ID section', (s) => s + '\n## A forgotten new rule\n\nA finding.\n'],
+])
+  test('knowledge rejects ' + label, (t) => {
+    const folder = fixture(t);
+    edit(folder, 'skills/ds-component/references/cases.md', mutate);
+    assert.equal(checkEnvironment(folder).passed, false);
+  });
+test('knowledge rejects unknown status, duplicate ID and escaping sources', (t) => {
+  const folder = fixture(t);
+  const path = 'skills/ds-component/references/index.md';
+  const original = readFileSync(join(folder, path), 'utf8');
+  for (const mutate of [
+    (s) => s.replace(/confirmed/g, 'assumed'),
+    (s) => s.replace(/source-disagreement/g, 'reuse-before-create'),
+    (s) => s.replace('cases.md#reuse-before-create', '../../../../outside.md#reuse-before-create'),
+  ]) {
+    writeFileSync(join(folder, path), mutate(original));
+    assert.equal(checkEnvironment(folder).passed, false);
+  }
+});
+test('knowledge examples inside fenced code are not indexed sections', (t) => {
+  const folder = fixture(t);
+  edit(
+    folder,
+    'skills/ds-component/references/cases.md',
+    (s) => s + '\n```md\n## example-only\n```\n',
+  );
+  assert.equal(checkEnvironment(folder).passed, true);
 });
 test('explicit task check detects stale inputs and reports no private task prose', (t) => {
   const folder = fixture(t),

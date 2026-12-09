@@ -33,6 +33,10 @@
     {
       "id": "releases",
       "path": "docs/standards/releases.md"
+    },
+    {
+      "id": "source-context",
+      "path": "docs/standards/source-context.md"
     }
   ],
   "commonDirectives": [
@@ -86,7 +90,8 @@
       "workflow": "directives/component.md",
       "actions": ["create", "refine", "repair"],
       "objects": ["component"],
-      "agents": ["ds-library-reader", "ds-reviewer"]
+      "agents": ["ds-library-reader", "ds-reviewer"],
+      "referenceIndex": "skills/ds-component/references/index.md"
     },
     {
       "id": "ds-tokens-themes",

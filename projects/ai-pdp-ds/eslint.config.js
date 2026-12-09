@@ -94,6 +94,8 @@ export default [
   },
   {
     ignores: [
+      // Archived Figma Plugin API payload, not a Node/browser source module.
+      'component-specs/combobox/evidence/build-combobox.js',
       'component-specs/**/history/**',
       'product-discovery/history/**',
       'dist',
