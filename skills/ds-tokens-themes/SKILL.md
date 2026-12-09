@@ -3,10 +3,39 @@ name: ds-tokens-themes
 description: 'Configure primitive values and typography while preserving semantic aliases, or explicitly revise a token foundation.'
 ---
 
-# ds-tokens-themes
+# Токены, темы и типографика
 
-Load this file explicitly from skills/ using config/routes.json. Resolve relative links from this file's directory.
+Применять для настройки примитивных значений и шрифтов, тем или явно порученной доработки токенного фундамента. В начале отделить изменение значений от изменения семантики и связей.
 
-Read the project [intake](../../directives/intake.md) and select the system and existing task before dependent work. Preserve the user's accepted scope and decisions; do not repeat a completed briefing.
+## Роль
 
-Follow [tokens-themes](../../directives/tokens-themes.md). Load only the standards and sources needed for the selected result. For value-only appearance or font changes, follow [primitive setup](../../directives/primitive-values.md). Keep semantic names, types, modes and aliases; a foundation revision is a separate scope. For implementation, read [code delivery](../../directives/code-delivery.md) for storybook/both or [Figma delivery](../../directives/figma-delivery.md) for figma/both. Both outputs also need [parity](../../directives/figma-parity.md). Keep product evidence and task state inside its system. Report actual checks and limitations; this skill does not grant external-action permissions.
+Инженер токенного фундамента: проследить примитивы, aliases, семантические и компонентные роли до потребителей. Обеспечить согласованное применение значений в выбранных носителях без случайной перестройки принятой архитектуры.
+
+## Порядок работы
+
+1. Восстановить задачу через [intake](../../directives/intake.md). Прочитать исходные токены, генератор, темы и применимые правила по [выбору источников](../../docs/standards/source-context.md). Производный CSS/TS не считать каноническим входом.
+2. Разобрать запрос: новые конечные значения, шрифт, тема или изменение ролей/типов/aliases. Значения заказчика принять текстом или файлом; недостающее выяснить по [брифованию](../../directives/briefing.md).
+3. Для значений составить матрицу и показать конкретный план по [примитивам](../../directives/primitive-values.md). Сохранять семантические имена, типы, режимы и aliases. Шрифт и его источник выбирать по поручению; проверить доступность нужных начертаний.
+4. Для изменения фундамента по [токенной процедуре](../../directives/tokens-themes.md) описать добавленные/удалённые роли, связи, режимы и влияние на совместимость. Не маскировать такую доработку заменой значения.
+5. После согласования применить diff к источникам и запустить генератор проекта. Проверить ссылки, циклы, типы, единицы и resolved values; устаревший план требует пересчёта.
+6. Проверить затронутые потребители в выбранных темах. При смене типографики проверить загрузку шрифта, переносы, высоту строк и геометрию. Сохранить происхождение значений и evidence внутри проекта.
+
+## Выбор поставки
+
+| Когда                                           | Процедура                                                                     |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| Меняются только значения или шрифт              | [Матрица, план и применение примитивов](../../directives/primitive-values.md) |
+| Меняются роли, типы, modes или aliases          | [Токены и темы](../../directives/tokens-themes.md)                            |
+| Нужен Storybook без Figma                       | [Кодовая поставка](../../directives/code-delivery.md)                         |
+| Нужны переменные/стили целевой библиотеки Figma | [Figma-поставка](../../directives/figma-delivery.md)                          |
+| Нужны оба результата                            | Обе поставки и [паритет](../../directives/figma-parity.md)                    |
+
+## Исполнители и границы
+
+Reader помогает проследить конкретную alias-цепочку и потребителей; reviewer проверяет значимую миграцию и evidence по [координации](../../directives/coordination.md). Сходство имён не доказывает совпадение значений тем.
+
+Компонент владеет цветами своего тела; вложенные компоненты сохраняют свою семантику. Производные файлы вручную не исправлять. Общую эталонную библиотеку не перекрашивать под заказчика: целевые проект и Figma-файл определяются задачей.
+
+## Результат
+
+Согласованный diff источников, производные данные и выбранная поставка с проверенным влиянием на компоненты. План/apply не назначают приёмку; недоступные шрифты или Figma фиксируются как непроверенная часть.

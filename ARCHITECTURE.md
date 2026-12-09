@@ -61,7 +61,9 @@ design-system-developer/
 
 ## Организация процедур
 
-AGENTS.md содержит профиль основного ведущего инженера/архитектора; agents/ — канонические роли отдельных исполнителей. PROCESS.md определяет общий маршрут, config/routes.json — соответствие задач, скиллов и процедур. Skills выбирают ветку; директивы описывают выполнение.
+AGENTS.md содержит профиль основного ведущего инженера/архитектора; agents/ — канонические роли отдельных исполнителей. PROCESS.md определяет общий маршрут, config/routes.json — соответствие задач, скиллов и процедур. Каждый SKILL.md задаёт роль, условия запуска, рабочий сценарий, выбор подробных процедур и результат своей задачи. Директивы уточняют выполнение выбранной ветки.
+
+У ролей есть версия контракта, именованные входы/выходы и условия остановки; env:route показывает их для передачи исполнителю. [Выбор источников](docs/standards/source-context.md) отделяет правила выбранного проекта от общих методов. Необязательный referenceIndex скилла указывает на короткий Markdown-индекс и стабильные разделы cases; читать только подходящие случаи. [Пример индекса](skills/ds-component/references/index.md). Структуру проверяет env:check, поведение — отдельные ограниченные запуски.
 
 Каждая директива следует [общему формату](templates/project-instructions.md#directive) с входами, условиями, этапами, решениями, результатом, проверкой и возвратом. [Project setup](directives/project-setup.md) разворачивает выбранный фундамент после брифа; [code delivery](directives/code-delivery.md) и [Figma delivery](directives/figma-delivery.md) обслуживают выбранные носители; [паритет](directives/figma-parity.md) сравнивает их. Процедуры реализуются ведущим через доступные инструменты, а не выполняются одним только чтением Markdown. Нового дублирующего оркестратора или хранилища задач нет.
 
@@ -194,6 +196,9 @@ prepare-hooks.js устанавливает Husky только при собст
 - [scripts/environment/route.js](scripts/environment/route.js) — CLI выбора процедуры.
 - [scripts/environment/tooling.js](scripts/environment/tooling.js) — Установка версионированного проектного набора с проверкой конфликтов.
 
+- [scripts/environment/roles.js](scripts/environment/roles.js) — Проверка поддерживаемого TOML-контракта ролей.
+- [scripts/environment/knowledge.js](scripts/environment/knowledge.js) — Проверка ID, статусов, ссылок и разделов индекса знаний.
+
 ### scripts/tests
 
 - [scripts/tests/environment-check.test.js](scripts/tests/environment-check.test.js) — Регрессионная проверка инструментов.
@@ -204,6 +209,8 @@ prepare-hooks.js устанавливает Husky только при собст
 - [scripts/tests/tooling.test.js](scripts/tests/tooling.test.js) — Регрессионная проверка инструментов.
 
 ### docs/standards
+
+- [docs/standards/source-context.md](docs/standards/source-context.md) — Выбор проектных правил и применимых находок.
 
 - [docs/standards/accessibility.md](docs/standards/accessibility.md) — Доступность и адаптация.
 - [docs/standards/components.md](docs/standards/components.md) — Компоненты React web.

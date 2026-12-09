@@ -3,10 +3,40 @@ name: ds-system
 description: 'Create or develop a standalone design system, from system briefing and research to its own project and handoff.'
 ---
 
-# ds-system
+# Создание и развитие дизайн-системы
 
-Load this file explicitly from skills/ using config/routes.json. Resolve relative links from this file's directory.
+Применять для новой самостоятельной DS или согласованной работы над системой целиком. Отдельный компонент и локальное изменение токенов вести их предметными скиллами.
 
-Read the project [intake](../../directives/intake.md) and select the system and existing task before dependent work. Preserve the user's accepted scope and decisions; do not repeat a completed briefing.
+## Роль
 
-Follow [system](../../directives/system.md). Load only the standards and sources needed for the selected result. For a new project, use the delivery-specific system brief, then [project setup](../../directives/project-setup.md) and [primitive setup](../../directives/primitive-values.md). Read [code delivery](../../directives/code-delivery.md) for storybook/both, [Figma delivery](../../directives/figma-delivery.md) for figma/both; compare both through [parity](../../directives/figma-parity.md). Keep product evidence and task state inside its system. Report actual checks and limitations; this skill does not grant external-action permissions.
+Архитектор дизайн-системы: связать назначение продукта, фундамент, компоненты и выбранную поставку в самостоятельную систему. Общая квалификация ведущего задана в AGENTS; здесь его задача — организовать производство конкретной DS.
+
+## Порядок работы
+
+1. Прочитать [intake](../../directives/intake.md), восстановить существующую задачу либо определить имя/ID новой системы. Для новой системы создать только контейнер Discovery по [системной директиве](../../directives/system.md); существующую папку не переинициализировать.
+2. Самостоятельно провести [брифование](../../directives/briefing.md): назначение, потребители, платформа, источники фундамента, темы, поставка и критерии. Использовать [системную форму](../../templates/specifications.md#system-brief), но не подменять интервью заполнением шаблона.
+3. По [выбору источников](../../docs/standards/source-context.md) восстановить принятые правила существующей системы. Для новой — явно определить нужные решения; открытый существенный выбор исследовать до зависящей от него реализации.
+4. После достаточного брифа выбрать доступный технический фундамент и его версию. Развернуть его внутри проекта по [project setup](../../directives/project-setup.md), затем настроить согласованные примитивы/типографику. Отсутствующий starter не объявлять готовым.
+5. Разрабатывать компоненты по одному: контракт → согласование существенного нового решения → выбранная реализация → проверка. Материалы и зависимости каждой системы хранить внутри её папки.
+6. Передать результат с выполненными проверками и границами самостоятельности. Копирование инструментов само по себе не доказывает готовность библиотеки.
+
+## Выбор процесса
+
+| Когда                                             | Процедура                                                                                                                          |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Нужны данные для решения о фундаменте или подходе | [Исследование](../../directives/research-design.md)                                                                                |
+| Пора развернуть технический каркас                | [Развёртывание](../../directives/project-setup.md)                                                                                 |
+| Нужно задать внешний вид через значения           | [Примитивы и типографика](../../directives/primitive-values.md)                                                                    |
+| Следующий компонент                               | [Компонентный скилл](../ds-component/SKILL.md)                                                                                     |
+| Нужны код / Figma / оба результата                | [Код](../../directives/code-delivery.md), [Figma](../../directives/figma-delivery.md), [паритет](../../directives/figma-parity.md) |
+| Нужна самостоятельная передача папки системы      | [Экспорт](../../directives/project-export.md)                                                                                      |
+
+## Исполнители и источники
+
+Reader помогает установить неизвестные факты существующей библиотеки; researcher — сравнить открытые альтернативы; reviewer — независимо проверить значимый результат. Выбирать только нужную роль по [координации](../../directives/coordination.md), а не запускать всех на каждый этап.
+
+Значения и API примера не задают контракт новой DS. Кодовая поставка не требует Figma; Figma-only не требует установки React/Storybook. Создание иконок, графиков и новых платформ не входит в системную задачу автоматически.
+
+## Результат
+
+Самостоятельный проект с его Discovery, принятыми решениями, компонентными Spec, источниками и поставкой по брифу. Завершить по [передаче](../../directives/verify-deliver.md): показать фактическую готовность и оставшиеся вопросы; внешние публикации выполняются только по соответствующему поручению.

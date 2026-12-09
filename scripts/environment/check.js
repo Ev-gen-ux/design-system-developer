@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { identifier, safePath, projectContext } from './project.js';
 import { findJournal, readJournal, templateSection } from './journal.js';
 import { linked } from './links.js';
+import { readRole } from './roles.js';
+import { knowledgeIndex } from './knowledge.js';
 export { links } from './links.js';
 
 const registryPath = 'config/routes.json';
@@ -107,6 +109,7 @@ function routeFromRegistry(registry, { action, object, mode = 'work' }) {
     ...new Set([
       'quality',
       'governance',
+      'source-context',
       ...target.standards,
       ...(action === 'release' ? ['releases'] : []),
       ...(mode === 'parity' ? ['figma'] : []),
@@ -124,6 +127,7 @@ function routeFromRegistry(registry, { action, object, mode = 'work' }) {
       return row.path;
     }),
     skills: selected.map((s) => s.path),
+    knowledgeIndexes: selected.filter((s) => s.referenceIndex).map((s) => s.referenceIndex),
     agentRecommendations: [...new Set(selected.flatMap((s) => s.agents))].map((id) => {
       const role = registry.roles.find((r) => r.id === id);
       ensure(role, 'Unknown recommended agent: ' + id);
@@ -281,6 +285,22 @@ export function checkEnvironment(root, { taskId, journal, system } = {}) {
           refs.includes('directives/intake.md') && refs.includes(skill.workflow),
           'Skill missing procedure link',
         );
+        ensure(
+          refs.includes('docs/standards/source-context.md'),
+          'Skill missing source-loading contract',
+        );
+        if (skill.referenceIndex) {
+          ensure(
+            skill.referenceIndex === 'skills/' + skill.id + '/references/index.md' &&
+              refs.includes(skill.referenceIndex),
+            'Invalid or undiscoverable knowledge index',
+          );
+          const entries = knowledgeIndex(root, skill.referenceIndex);
+          ensure(
+            entries.every((e) => e.path.startsWith('skills/' + skill.id + '/references/')),
+            'Knowledge outside skill references',
+          );
+        }
       }
       return registry.skills.length;
     });
@@ -296,17 +316,8 @@ export function checkEnvironment(root, { taskId, journal, system } = {}) {
           'Missing agent invocation condition',
         );
         ensure(role.path === 'agents/' + role.id + '.toml', 'Invalid role path');
-        const text = read(root, role.path);
-        ensure(
-          text.includes('name = "' + role.id + '"') &&
-            /^description = ".+"$/m.test(text) &&
-            /developer_instructions = """\n[\s\S]+\n"""/.test(text),
-          'Missing role metadata',
-        );
-        ensure(
-          !/^(model|model_reasoning_effort|sandbox_mode)\s*=/m.test(text),
-          'Unexpected role runtime override',
-        );
+        const contract = readRole(root, role.path);
+        ensure(contract.name === role.id, 'Mismatched role contract');
       }
       return registry.roles.length;
     });
@@ -348,7 +359,7 @@ export function checkEnvironment(root, { taskId, journal, system } = {}) {
     limitations: [
       'No client discovery, model behavior or semantic completeness proof',
       'No Figma visual parity, accessibility certification, publication or full library handoff proof',
-      'Local Markdown files only; anchors/external URLs are not checked',
+      'Local Markdown files only; general anchors/external URLs are not checked; indexed case section IDs are checked',
       'Local tasks are not scanned unless explicitly selected',
     ],
   };
@@ -359,7 +370,18 @@ export function routeTask(root, options) {
     report.passed,
     'Environment check failed: ' + report.findings.map((f) => f.code).join(', '),
   );
-  return routeFromRegistry(json(root, registryPath), options);
+  const route = routeFromRegistry(json(root, registryPath), options);
+  route.agentRecommendations = route.agentRecommendations.map((role) => {
+    const contract = readRole(root, role.path);
+    return {
+      ...role,
+      contractVersion: contract.contract_version,
+      inputKeys: contract.input_keys,
+      outputKeys: contract.output_keys,
+      stopConditions: contract.stop_conditions,
+    };
+  });
+  return route;
 }
 export function main(command = 'check') {
   try {
