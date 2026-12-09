@@ -8,7 +8,7 @@
 
 - Поручение от 27 ноября 2026: использовать Design System Developer, разработать COMBOBOX и собрать его по переданной ссылке.
 - Цель: [🛠️ combobox](https://www.figma.com/design/i7T3ru2M0SyXgJeTda8f43/AI-PDP-DS?node-id=3646-1186). На момент чтения страница пуста.
-- Прочитаны локальные инструкции разработчика, текущий бриф системы и Figma masters inputText, select, _dropdownItem, dropDownList, inputLabel, inlineMessage.
+- Прочитаны локальные инструкции разработчика, текущий бриф системы и Figma masters inputText, select, \_dropdownItem, dropDownList, inputLabel, inlineMessage.
 - Старое решение отменить Combobox относилось к тестовому сценарию 26 ноября. Текущее явное поручение запускает новую работу; старый результат не переатрибутируется.
 
 ## Границы и сохраняемый контракт
